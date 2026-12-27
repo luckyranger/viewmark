@@ -7,6 +7,9 @@
 // Self-hosted "Play" font (@font-face rules live in fonts.scss).
 @use 'fonts';
 
+// Markdown rendering styles (typography, code highlighting, mermaid, katex).
+@use 'markdown';
+
 // -----------------------------------------------------------------------------
 // App-level design tokens and overrides
 // -----------------------------------------------------------------------------

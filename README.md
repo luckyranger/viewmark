@@ -17,8 +17,37 @@ A Progressive Web App (PWA) for viewing Markdown files. Built with **Vue 3**,
 - 🌗 Dark / light mode with a UI switcher, persisted to `localStorage` and
   seeded from the OS `prefers-color-scheme`.
 - 🔤 Self-hosted "Play" font (local `.woff2`, no Google Fonts request).
-- 🧭 Landing page with a collapsible left navigation pane and a main content
-  area (Markdown rendering will be added later).
+- 🧭 Landing page with a collapsible left navigation pane and a main content area.
+- 📝 Markdown viewer: open a `.md` file (picker or drag-and-drop) and render it
+  with GitHub-flavored features — tables, task lists, syntax-highlighted code
+  blocks, Mermaid diagrams, and KaTeX math.
+
+## Markdown rendering
+
+Select a `.md` file with the **Choose file** button or drag-and-drop one onto
+the content area. The document is rendered with:
+
+| Feature | Library | Notes |
+| --- | --- | --- |
+| Core Markdown + GFM (tables, strikethrough, autolinks) | [`markdown-it`](https://markdown-it.github.io/) | `html` is disabled for safety |
+| Task lists | `markdown-it-task-lists` | `[x]` / `[ ]` |
+| Heading anchors | `markdown-it-anchor` | slugified `id`s on headings |
+| Code highlighting | [`highlight.js`](https://highlightjs.org/) | common-language build; theme-adaptive palette |
+| Diagrams | [`mermaid`](https://mermaid.js.org/) | fenced ` ```mermaid ` blocks; lazy-loaded |
+| Math | [`katex`](https://katex.org/) via `markdown-it-texmath` | `$…$` inline, `$$…$$` display |
+
+All of these are bundled locally — no CDN, no runtime network requests. Mermaid
+is loaded lazily (only when a document actually contains a diagram), and KaTeX's
+fonts are emitted into the build and only fetched by the browser when math is
+present.
+
+### Notes & current limitations
+
+- Relative image paths (e.g. `![alt](./img.png)`) are rendered as-is; since the
+  app reads a single file via a picker, it has no directory context to resolve
+  sibling files. Absolute URLs and data URIs work normally.
+- Mermaid diagrams re-render when the color mode changes; a malformed diagram
+  shows the raw source plus the parser error instead of crashing the view.
 
 ## Prerequisites
 
@@ -57,13 +86,17 @@ viewmark/
     ├── assets/fonts/       # Self-hosted Play .woff2 files (+ OFL license)
     ├── composables/
     │   └── useTheme.js     # Dark/light theme state + toggle
+    ├── lib/
+    │   ├── markdown.js     # markdown-it setup (GFM, highlight, math, mermaid fence)
+    │   └── mermaid.js      # Lazy-loaded Mermaid diagram renderer
     ├── components/
     │   ├── AppNav.vue      # Collapsible left navigation pane
-    │   ├── MarkdownView.vue# Placeholder for future Markdown rendering
+    │   ├── MarkdownView.vue# File picker + rendered document
     │   └── ThemeToggle.vue # Dark/light switcher
     └── styles/
         ├── fonts.scss      # @font-face rules for Play
-        └── main.scss       # Bootstrap 6 import + app-level styles
+        ├── main.scss       # Bootstrap 6 import + app-level styles
+        └── markdown.scss   # Document typography, code, mermaid, katex
 ```
 
 ## Theming
@@ -73,8 +106,3 @@ viewmark/
   inline script (to avoid a flash) and from `useTheme.js`.
 - Customize colors via CSS variables (Bootstrap 6's first-class customization
   layer) in `src/styles/main.scss`.
-
-## Markdown rendering
-
-Not implemented yet (as requested). The `MarkdownView.vue` component is a
-placeholder; the rendering logic will be added in a future step.
