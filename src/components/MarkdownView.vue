@@ -2,6 +2,7 @@
 import { ref, computed, watch, nextTick } from 'vue'
 import { renderMarkdown } from '../lib/markdown'
 import { renderMermaidBlocks } from '../lib/mermaid'
+import { enableZoom } from '../lib/zoom'
 import { useTheme } from '../composables/useTheme'
 
 const { theme } = useTheme()
@@ -31,6 +32,7 @@ async function renderDiagrams() {
   await nextTick()
   if (contentRef.value) {
     await renderMermaidBlocks(contentRef.value, { theme: theme.value })
+    enableZoom(contentRef.value)
   }
 }
 

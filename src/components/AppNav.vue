@@ -58,14 +58,16 @@ const activeId = ref('home')
   flex: 0 0 auto;
   width: var(--vm-sidebar-width);
   overflow: hidden;
-  background-color: var(--bs-bg-1, var(--bs-bg-body));
+  background-color: var(--bs-bg-3);
   border-right: var(--bs-border-width, 1px) solid var(--bs-border-color);
-  transition: width 0.2s ease, border-color 0.2s ease;
+  box-shadow: 2px 0 12px -8px light-dark(rgba(0, 0, 0, 0.28), rgba(0, 0, 0, 0.55));
+  transition: width 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
 }
 
 .app-nav.is-collapsed {
   width: 0;
   border-right-width: 0;
+  box-shadow: none;
 }
 
 /* Keep content at a fixed width so it doesn't squish while the pane collapses. */
@@ -73,6 +75,19 @@ const activeId = ref('home')
   width: var(--vm-sidebar-width);
   height: 100%;
   overflow-y: auto;
+}
+
+/* Left-justify the nav links (Bootstrap 6 centers them by default). */
+.app-nav .nav-link {
+  justify-content: flex-start;
+  text-align: left;
+}
+
+.app-nav .nav-link.active {
+  background-color: var(--bs-bg-4);
+  color: var(--bs-fg-body);
+  font-weight: 700;
+  box-shadow: inset 3px 0 0 0 var(--bs-primary-base);
 }
 
 .app-nav-title {

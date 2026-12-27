@@ -35,11 +35,21 @@ the content area. The document is rendered with:
 | Code highlighting | [`highlight.js`](https://highlightjs.org/) | common-language build; theme-adaptive palette |
 | Diagrams | [`mermaid`](https://mermaid.js.org/) | fenced ` ```mermaid ` blocks; lazy-loaded |
 | Math | [`katex`](https://katex.org/) via `markdown-it-texmath` | `$…$` inline, `$$…$$` display |
+| Zoom & pan | [`panzoom`](https://github.com/anvaka/panzoom) | images and mermaid diagrams |
 
 All of these are bundled locally — no CDN, no runtime network requests. Mermaid
 is loaded lazily (only when a document actually contains a diagram), and KaTeX's
 fonts are emitted into the build and only fetched by the browser when math is
 present.
+
+### Zooming and panning figures
+
+Images and Mermaid diagrams can be inspected up close:
+
+- **Drag** to pan (mouse or touch), **pinch** to zoom on touch devices.
+- **Ctrl/Cmd + mouse wheel** zooms in/out.
+- A small toolbar (zoom in / zoom out / reset) appears when hovering a figure,
+  and is always visible on touch devices.
 
 ### Notes & current limitations
 
