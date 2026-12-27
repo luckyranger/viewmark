@@ -1,0 +1,34 @@
+// -----------------------------------------------------------------------------
+// Bootstrap 6 — compiled locally from node_modules (no CDN).
+// Uses the Sass `@use`/`@forward` module system introduced in v6.
+// -----------------------------------------------------------------------------
+@use 'bootstrap/scss/bootstrap' as *;
+
+// Self-hosted "Play" font (@font-face rules live in fonts.scss).
+@use 'fonts';
+
+// -----------------------------------------------------------------------------
+// App-level design tokens and overrides
+// -----------------------------------------------------------------------------
+
+:root {
+  // Local brand typeface — replaces Bootstrap's default system font stack.
+  --bs-body-font-family: 'Play', system-ui, -apple-system, 'Segoe UI', Roboto,
+    'Helvetica Neue', Arial, sans-serif;
+
+  // App shell dimensions.
+  --vm-header-height: 3.25rem;
+  --vm-sidebar-width: 16.5rem;
+}
+
+html,
+body,
+#app {
+  height: 100%;
+}
+
+// The app shell owns its own scroll regions (header fixed, nav/content scroll).
+body {
+  margin: 0;
+  overflow: hidden;
+}
