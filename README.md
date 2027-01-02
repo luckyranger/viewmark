@@ -48,8 +48,8 @@ Images and Mermaid diagrams can be inspected up close:
 
 - **Drag** to pan (mouse or touch), **pinch** to zoom on touch devices.
 - **Ctrl/Cmd + mouse wheel** zooms in/out.
-- A small toolbar (zoom in / zoom out / reset) appears when hovering a figure,
-  and is always visible on touch devices.
+- A persistent toolbar (zoom in / zoom out / reset) remains available on each
+  figure.
 
 ### Notes & current limitations
 

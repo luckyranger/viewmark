@@ -58,8 +58,8 @@ const activeId = ref('home')
   flex: 0 0 auto;
   width: var(--vm-sidebar-width);
   overflow: hidden;
-  background-color: var(--bs-bg-3);
-  border-right: var(--bs-border-width, 1px) solid var(--bs-border-color);
+  background-color: var(--bg-3);
+  border-right: var(--border-width, 1px) solid var(--border-color);
   box-shadow: 2px 0 12px -8px light-dark(rgba(0, 0, 0, 0.28), rgba(0, 0, 0, 0.55));
   transition: width 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
 }
@@ -84,10 +84,10 @@ const activeId = ref('home')
 }
 
 .app-nav .nav-link.active {
-  background-color: var(--bs-bg-4);
-  color: var(--bs-fg-body);
+  background-color: var(--bg-4);
+  color: var(--fg-body);
   font-weight: 700;
-  box-shadow: inset 3px 0 0 0 var(--bs-primary-base);
+  box-shadow: inset 3px 0 0 0 var(--primary-base);
 }
 
 .app-nav-title {
@@ -95,7 +95,7 @@ const activeId = ref('home')
   font-weight: 700;
   text-transform: uppercase;
   letter-spacing: 0.08em;
-  color: var(--bs-fg-3);
+  color: var(--fg-3);
 }
 
 .app-nav-icon {

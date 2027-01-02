@@ -55,7 +55,14 @@ export async function renderMermaidBlocks(container, { theme = 'light' } = {}) {
 
     try {
       const { svg } = await mermaid.render(id, code)
-      outputEl.innerHTML = svg
+      const stage = outputEl.querySelector('.zoomable-stage')
+      if (stage) {
+        const template = document.createElement('template')
+        template.innerHTML = svg
+        stage.replaceChildren(template.content)
+      } else {
+        outputEl.innerHTML = svg
+      }
       diagram.classList.add('is-rendered')
       diagram.classList.remove('is-failed')
     } catch (err) {

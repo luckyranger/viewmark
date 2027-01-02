@@ -77,8 +77,8 @@ const sidebarOpen = ref(true)
   flex: 0 0 auto;
   height: var(--vm-header-height);
   padding: 0 0.875rem;
-  background-color: var(--bs-bg-body);
-  border-bottom: var(--bs-border-width, 1px) solid var(--bs-border-color);
+  background-color: var(--bg-body);
+  border-bottom: var(--border-width, 1px) solid var(--border-color);
 }
 
 .app-brand {
@@ -87,7 +87,7 @@ const sidebarOpen = ref(true)
   gap: 0.5rem;
   font-weight: 700;
   font-size: 1.125rem;
-  color: var(--bs-fg-body);
+  color: var(--fg-body);
   text-decoration: none;
   letter-spacing: 0.01em;
 }
@@ -116,6 +116,6 @@ const sidebarOpen = ref(true)
   flex: 1 1 auto;
   min-width: 0;
   overflow: auto;
-  background-color: var(--bs-bg-body);
+  background-color: var(--bg-body);
 }
 </style>

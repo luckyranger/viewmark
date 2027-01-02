@@ -195,8 +195,8 @@ async function onDrop(event) {
   gap: 0.75rem;
   flex: 0 0 auto;
   padding: 0.5rem 0.875rem;
-  border-bottom: var(--bs-border-width, 1px) solid var(--bs-border-color);
-  background-color: var(--bs-bg-1, var(--bs-bg-body));
+  border-bottom: var(--border-width, 1px) solid var(--border-color);
+  background-color: var(--bg-1, var(--bg-body));
 }
 
 .markdown-filename {
@@ -204,7 +204,7 @@ async function onDrop(event) {
   align-items: center;
   gap: 0.5rem;
   min-width: 0;
-  color: var(--bs-fg-2);
+  color: var(--fg-2);
 }
 
 .markdown-filename-text {
@@ -237,33 +237,33 @@ async function onDrop(event) {
 }
 
 .markdown-empty.is-dragging {
-  outline-color: var(--bs-link-color, #0969da);
-  background-color: var(--bs-bg-1, var(--bs-bg-body));
+  outline-color: var(--link-color, #0969da);
+  background-color: var(--bg-1, var(--bg-body));
 }
 
 .markdown-empty-icon {
   width: 3rem;
   height: 3rem;
-  color: var(--bs-fg-3);
+  color: var(--fg-3);
 }
 
 .markdown-empty-title {
   margin: 0.25rem 0 0;
   font-size: 1.25rem;
   font-weight: 700;
-  color: var(--bs-fg-body);
+  color: var(--fg-body);
 }
 
 .markdown-empty-text {
   margin: 0 0 0.5rem;
   max-width: 30rem;
-  color: var(--bs-fg-2);
+  color: var(--fg-2);
 }
 
 .markdown-empty-text code {
   padding: 0.15em 0.35em;
   border-radius: 0.25rem;
-  background-color: var(--bs-bg-2);
+  background-color: var(--bg-2);
 }
 
 /* Scrollable content region */

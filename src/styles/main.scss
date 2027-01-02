@@ -15,8 +15,8 @@
 // -----------------------------------------------------------------------------
 
 :root {
-  // Local brand typeface — replaces Bootstrap's default system font stack.
-  --bs-body-font-family: 'Play', system-ui, -apple-system, 'Segoe UI', Roboto,
+  // Bootstrap 6 token — replaces Bootstrap's default system font stack.
+  --body-font-family: 'Play', system-ui, -apple-system, 'Segoe UI', Roboto,
     'Helvetica Neue', Arial, sans-serif;
 
   // App shell dimensions.
